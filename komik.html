@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Pusat Komik: Manga, Manhwa & Manhua - WibuVerse</title>
+  </head>
+  <body>
+    <div id="navbar-placeholder"></div>
+
+<header class="bg-dark text-white py-5 border-bottom border-secondary shadow-sm">
+  <div class="container text-center py-4">
+    <span class="text-danger fw-bold text-uppercase tracking-wider d-block mb-2" style="letter-spacing: 2px;">Kategori Utama</span>
+    <h1 class="fw-bold display-5 text-uppercase">Zona Komik</h1>
+    <p class="lead text-muted mx-auto mb-0" style="max-width: 600px;">
+      Temukan petualangan mendalam dalam lembaran Manga, Manhwa, hingga Manhua.
+    </p>
+  </div>
+</header>
+
+   <main class="container mb-5">
+  <ul class="nav nav-pills justify-content-center mb-5 mt-5 gap-2" id="tabKomik">
+    <li class="nav-item">
+      <button class="nav-link active fw-bold px-4 shadow-sm" onclick="filterKategoriKhusus('komik', 'semua')">Semua</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link fw-bold px-4 shadow-sm" onclick="filterKategoriKhusus('komik', 'manga')">Manga</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link fw-bold px-4 shadow-sm" onclick="filterKategoriKhusus('komik', 'manhwa')">Manhwa</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link fw-bold px-4 shadow-sm" onclick="filterKategoriKhusus('komik', 'manhua')">Manhua</button>
+    </li>
+  </ul>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="grid-kategori-page"></div>
+</main>
+    <div id="footer-placeholder"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

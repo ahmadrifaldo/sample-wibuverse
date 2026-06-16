@@ -1,0 +1,173 @@
+/* --- 1. FONTS & RESET BASE --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  /* ── RUANG UNTUK FOTO BACKGROUND KAMU ── */
+  /* Ganti 'pemandangan.jpg' dengan nama file foto/gambar yang kamu inginkan */
+  background: url('/picture/download94.jpg') no-repeat center center;
+  background-size: cover;
+  
+  /* Latar belakang cadangan berupa gradasi warna ungu/biru jika gambar gagal dimuat */
+  background-color: #a3bded; 
+  
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* --- 2. KOTAK LOGIN KACA (GLASSMORPHISM) --- */
+.glass-card {
+  /* Kombinasi warna putih transparan sangat tipis */
+  background: rgba(255, 255, 255, 0.08); 
+  
+  /* SANGAT PENTING: Efek buram pada gambar latar belakang di belakang kaca */
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px); /* Kompatibilitas untuk browser Safari */
+  
+  /* Garis tepi tipis transparan agar efek kaca terlihat nyata */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 35px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  
+  /* Animasi halus saat kotak muncul */
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* --- 3. KOMPONEN FORM INPUT --- */
+.glass-title {
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+.input-container {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-container input {
+  width: 100%;
+  padding: 12px 20px 12px 45px; /* Memberi ruang di kiri untuk ikon */
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px; /* Membuat input berbentuk lonjong sesuai gambar */
+  outline: none;
+  font-size: 0.95rem;
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+/* Mengubah warna teks placeholder agar putih transparan samar */
+.input-container input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Efek saat kolom input diklik */
+.input-container input:focus {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+/* Posisi Ikon di dalam Input */
+.input-container .input-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+}
+
+/* --- 4. CHECKBOX & LINK --- */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  margin-bottom: 30px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  accent-color: #ffffff; /* Mengubah warna centang standar menjadi putih */
+}
+
+.forgot-link {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.forgot-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* --- 5. TOMBOL SUBMIT PUTIH SOLID --- */
+.btn-glass-submit {
+  width: 100%;
+  padding: 12px;
+  background-color: #ffffff;
+  color: #333333;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.btn-glass-submit:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.register-footer {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.register-footer a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.register-footer a:hover {
+  text-decoration: underline;
+}
+
+/* --- ANIMASI --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

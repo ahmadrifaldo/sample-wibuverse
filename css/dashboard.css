@@ -1,0 +1,79 @@
+
+body { background-color: #f8f9fa; }
+.sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; width: 260px; box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1); }
+.main-content { margin-left: 260px; }
+      .nav-link-custom { color: #adb5bd; cursor: pointer; transition: all 0.2s; }
+      .nav-link-custom:hover, .nav-link-custom.active { color: #fff !important; background-color: #dc3545; border-radius: 5px; }
+      .konten-halaman { display: none; } /* Menyembunyikan halaman secara default */
+      .konten-halaman.aktif { display: block; } /* Menampilkan halaman yang aktif */
+      /* Pembatas baris teks deskripsi card agar seragam dan rapi */
+.text-truncate-3 {
+  display: -webkit-box;
+  webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;  
+  overflow: hidden;
+}
+/* === RESPONSIVE FIX UNTUK MOBILE === */
+
+/* Sidebar jadi horizontal scroll/collapse di mobile, bukan full height */
+@media (max-width: 767.98px) {
+  .sidebar {
+    min-height: auto;
+    position: relative;
+    padding-bottom: 1rem !important;
+  }
+
+  /* Tombol "Keluar ke Portal" jangan absolute di mobile, biar tidak menimpa konten */
+  .sidebar .position-absolute.bottom-0 {
+    position: relative !important;
+    margin-top: 1rem;
+  }
+
+  .main-content {
+    min-height: auto;
+  }
+
+  /* Footer: kurangi margin negatif yang bisa merusak layout di layar kecil */
+  footer.bg-dark {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* Card statistik & header dashboard supaya tidak overflow */
+  .d-flex.justify-content-between.align-items-center.pt-4 {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 0.5rem;
+  }
+
+  /* Form tulis berita: textarea & input menyesuaikan lebar */
+  #form-tulis-berita .form-control,
+  #form-tulis-berita .form-select {
+    font-size: 0.95rem;
+  }
+
+  /* Tabel kelola berita: aktifkan scroll horizontal halus */
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table th, .table td {
+    white-space: nowrap;
+    font-size: 0.85rem;
+  }
+
+  /* Card referensi: gambar tetap proporsional */
+  .card-title.line-clamp-2 {
+    font-size: 0.95rem;
+  }
+}
+
+/* Cegah elemen lebar berlebih (gambar, dsb) menyebabkan horizontal scroll global */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+* {
+  box-sizing: border-box;
+}

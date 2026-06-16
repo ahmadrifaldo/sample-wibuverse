@@ -1,0 +1,220 @@
+/* ==========================================================================
+   1. Global Styles & Smooth Scrolling
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background-color: #fcfcfc; /* Sedikit lebih bersih dibanding #f8f9fa */
+  color: #212529;
+}
+
+/* Mengatur jarak global antar section */
+section {
+  padding: 2.5rem 0;
+}
+
+/* ==========================================================================
+   2. Custom Navbar Customization
+   ========================================================================== */
+.navbar {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(33, 37, 41, 0.95) !important;
+}
+
+.navbar-brand {
+  letter-spacing: 1.5px;
+}
+
+/* ==========================================================================
+   3. Dropdown Menu Animation & Modern Design
+   ========================================================================== */
+.dropdown-menu {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  pointer-events: none;
+  display: block; /* Mengganti default display none agar transition berfungsi */
+  
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  padding: 0.75rem;
+}
+
+.dropdown-menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdown-item {
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  color: #4a5568;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* DISESUAIKAN: Mengubah hover dropdown jadi warna merah khas WibuVerse */
+.dropdown-item:hover, .dropdown-item:focus {
+  background-color: rgba(220, 53, 69, 0.08); /* Background merah sangat soft */
+  color: #dc3545 !important; /* Teks berubah menjadi warna merah Bootstrap */
+  transform: translateX(4px);
+}
+
+.dropdown-divider {
+  border-top: 1px solid #edf2f7;
+  margin: 0.5rem 0;
+}
+
+/* ==========================================================================
+   4. Hero Section & Image Effects
+   ========================================================================== */
+header img {
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.6s ease;
+}
+
+header img:hover {
+  transform: scale(1.015) translateY(-4px);
+}
+
+/* ==========================================================================
+   5. Enhanced Card Animation & Design (Review & Artikel)
+   ========================================================================== */
+.custom-card {
+  border-radius: 16px !important;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.custom-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(220, 53, 69, 0.15) !important; /* Glow merah tipis */
+}
+
+.custom-card .card-img-top {
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  object-fit: cover;
+}
+
+.custom-card:hover .card-img-top {
+  transform: scale(1.06);
+}
+
+.custom-card .card-body {
+  padding: 1.5rem;
+}
+
+/* ==========================================================================
+   6. Komponen Tambahan Baru (Trending, Genre Quick Access, & Newsletter)
+   ========================================================================== */
+
+/* List Group untuk Top Rekomendasi di Section Trending */
+#populer .list-group-item {
+  border: none;
+  background-color: #ffffff;
+  margin-bottom: 8px;
+  border-radius: 12px !important;
+  transition: all 0.3s ease;
+}
+
+#populer .list-group-item:hover {
+  background-color: rgba(220, 53, 69, 0.03);
+  transform: translateX(4px);
+}
+
+/* Efek khusus untuk card genre quick access */
+.row-cols-2 .custom-card i {
+  transition: transform 0.3s ease;
+}
+
+.row-cols-2 .custom-card:hover i {
+  transform: scale(1.15); /* Icon membesar saat card genre di-hover */
+}
+
+/* Kustomisasi input pada form Newsletter */
+.bg-dark input.form-control:focus {
+  box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+  border-color: #dc3545;
+}
+
+/* ==========================================================================
+   7. Custom Badges, Buttons, & General Utilities
+   ========================================================================== */
+.badge {
+  padding: 0.5em 0.8em;
+  border-radius: 6px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+.btn-danger:hover {
+  background-color: #bd2130;
+  border-color: #b21f2d;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+}
+
+/* Mengatur transisi halus untuk link 'Lihat Semua →' */
+.text-danger.text-decoration-none {
+  transition: all 0.2s ease;
+}
+.text-danger.text-decoration-none:hover {
+  color: #bd2130 !important;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   8. Responsive & Mobile Optimization (Layar HP)
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  /* Hilangkan efek geser kanan (translateX) di HP karena bisa bikin layout tidak stabil */
+  .dropdown-item:hover, .dropdown-item:focus,
+  #populer .list-group-item:hover {
+    transform: none !important;
+    background-color: rgba(220, 53, 69, 0.1) !important;
+  }
+
+  /* Berikan area ketukan (Touch Target) yang lebih besar agar tidak salah pencet */
+  .dropdown-item {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    padding: 0.75rem 1rem; /* Tombol lebih tebal di HP */
+  }
+
+  /* Atur tinggi gambar di card agar tidak terlalu memanjang di HP */
+  .custom-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+  }
+
+  /* Padding section agak dikecilkan agar tidak terlalu banyak membuang ruang di layar kecil */
+  section {
+    padding: 1.5rem 0;
+  }
+  
+  /* Buat padding penutup Newsletter lebih proposional di HP */
+  .p-5 {
+    padding: 2rem 1.5rem !important;
+  }
+}

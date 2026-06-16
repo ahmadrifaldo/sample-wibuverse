@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <title>Dashboard Utama Admin - WibuVerse</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <style>
+      html, body {
+        height: 100%;
+      }
+      .sidebar {
+        min-height: 100vh;
+      }
+      /* Gaya penanda menu yang sedang aktif untuk Admin (Warna Biru/Dark premium) */
+      .nav-link-admin {
+        color: #a0aec0;
+        cursor: pointer;
+        transition: all 0.2s;
+        border-radius: 0.375rem;
+      }
+      .nav-link-admin:hover {
+        color: #fff;
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+      .nav-link-admin.active {
+        color: #fff;
+        background-color: #0d6efd !important; /* Biru khas Admin */
+      }
+      .konten-admin {
+        display: none;
+      }
+      .konten-admin.aktif {
+        display: block;
+      }
+    </style>
+  </head>
+  <body class="bg-light d-flex flex-column min-vh-100">
+
+    <div class="container-fluid flex-grow-1 d-flex flex-column">
+      <div class="row flex-grow-1">
+        
+        <nav class="col-md-3 col-lg-2 bg-dark sidebar p-3 position-relative">
+          <a class="navbar-brand fw-bold text-primary fs-4 d-block text-center my-3" href="index.html">WIBU<span class="text-white">VERSE</span><span class="badge bg-danger p-1 ms-1 style='font-size: 0.5rem;'">ADMIN</span></a>
+          <hr class="text-secondary">
+          
+          <div class="d-flex align-items-center px-2 py-3 mb-3 bg-primary bg-opacity-10 rounded border-start border-primary border-3">
+            <i class="bi bi-shield-lock-fill text-primary fs-3 me-3"></i>
+            <div>
+              <h6 class="text-white mb-0">Rizki Sultan F.</h6>
+              <small class="text-primary fw-semibold">Role: Super Admin</small>
+            </div>
+          </div>
+
+          <ul class="nav flex-column gap-1">
+            <li class="nav-item">
+              <a class="nav-link nav-link-admin active p-2 d-flex align-items-center" onclick="pindahMenuAdmin('menu-ringkasan', this)">
+                <i class="bi bi-grid-1x2-fill me-3 fs-5"></i> Ringkasan Sistem
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-admin p-2 d-flex align-items-center" onclick="pindahMenuAdmin('menu-validasi', this)">
+                <i class="bi bi-check-circle-fill me-3 fs-5"></i> Validasi Berita
+                <span class="badge bg-warning text-dark ms-auto dynamic-pending-badge">3</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-admin p-2 d-flex align-items-center" onclick="pindahMenuAdmin('menu-pengguna', this)">
+                <i class="bi bi-people-fill me-3 fs-5"></i> Manajemen Penulis
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-admin p-2 d-flex align-items-center" onclick="pindahMenuAdmin('menu-pengaturan', this)">
+                <i class="bi bi-gear-fill me-3 fs-5"></i> Setelan Portal
+              </a>
+            </li>
+          </ul>
+
+          <div class="position-absolute bottom-0 start-0 w-100 p-3">
+            <a href="/index.html" class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center btn-sm">
+              <i class="bi bi-box-arrow-left me-2"></i> Ke Portal Publik
+            </a>
+          </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 d-flex flex-column">
+          
+          <div class="flex-grow-1 pb-5">
+            
+            <div id="menu-ringkasan" class="konten-admin aktif">
+              <div class="d-flex justify-content-between align-items-center pt-4 pb-2 mb-4 border-bottom">
+                <div>
+                  <h1 class="h2 fw-bold text-dark mb-1">Analisis & Status Sistem</h1>
+                  <p class="text-muted small mb-0">Metrik agregat global untuk seluruh operasional redaksi WibuVerse.</p>
+                </div>
+                <div class="badge bg-primary p-2"><i class="bi bi-cpu-fill me-2"></i>Mode Monitor: Aktif</div>
+              </div>
+
+              <div class="row row-cols-1 row-cols-md-4 g-4 mb-4">
+                <div class="col">
+                  <div class="card border-0 shadow-sm p-3 d-flex flex-row align-items-center">
+                    <div class="bg-primary bg-opacity-10 text-primary p-3 rounded me-3"><i class="bi bi-newspaper fs-3"></i></div>
+                    <div>
+                      <h6 class="text-muted small mb-1">Total Artikel Terbit</h6>
+                      <h3 class="fw-bold mb-0">142</h3>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card border-0 shadow-sm p-3 d-flex flex-row align-items-center">
+                    <div class="bg-success bg-opacity-10 text-success p-3 rounded me-3"><i class="bi bi-graph-up-arrow fs-3"></i></div>
+                    <div>
+                      <h6 class="text-muted small mb-1">Total Views Global</h6>
+                      <h3 class="fw-bold mb-0">48.2K</h3>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card border-0 shadow-sm p-3 d-flex flex-row align-items-center">
+                    <div class="bg-warning bg-opacity-10 text-warning p-3 rounded me-3"><i class="bi bi-hourglass-split fs-3"></i></div>
+                    <div>
+                      <h6 class="text-muted small mb-1">Butuh Validasi</h6>
+                      <h3 class="fw-bold mb-0 text-warning">3</h3>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card border-0 shadow-sm p-3 d-flex flex-row align-items-center">
+                    <div class="bg-info bg-opacity-10 text-info p-3 rounded me-3"><i class="bi bi-person-lines-fill fs-3"></i></div>
+                    <div>
+                      <h6 class="text-muted small mb-1">Staf Penulis Aktif</h6>
+                      <h3 class="fw-bold mb-0">8 Personil</h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-4">
+                <div class="col-lg-7">
+                  <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-transparent border-0 pt-3"><h5 class="fw-bold text-dark mb-0">Log Aktivitas Terbaru</h5></div>
+                    <div class="card-body">
+                      <div class="list-group list-group-flush small">
+                        <div class="list-group-item bg-transparent px-0 py-2">
+                          <span class="text-muted me-2">[14:20]</span> <strong class="text-dark">Ahmad Rifaldo</strong> mengirim draf baru: <em class="text-primary">"Adaptasi Donghua Lord of the Mysteries..."</em>
+                        </div>
+                        <div class="list-group-item bg-transparent px-0 py-2">
+                          <span class="text-muted me-2">[11:05]</span> <strong class="text-dark">Arjuna Islami</strong> melakukan revisi konten draf panduan Demon Slayer.
+                        </div>
+                        <div class="list-group-item bg-transparent px-0 py-2">
+                          <span class="text-muted me-2">[09:15]</span> <strong class="text-success">System Admin</strong> menyetujui artikel milik <strong class="text-dark">Adji Prasetyo</strong> (Kanal Manhwa).
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-5">
+                  <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-transparent border-0 pt-3"><h5 class="fw-bold text-dark mb-0">Sebaran Distribusi Kanal</h5></div>
+                    <div class="card-body d-flex flex-column justify-content-center">
+                      <div class="mb-2 d-flex justify-content-between small"><span>Anime / Donghua</span><span class="fw-bold">58%</span></div>
+                      <div class="progress mb-3" style="height: 6px;"><div class="progress-bar bg-primary" style="width: 58%"></div></div>
+                      <div class="mb-2 d-flex justify-content-between small"><span>Manhwa / Webtoon</span><span class="fw-bold">32%</span></div>
+                      <div class="progress mb-3" style="height: 6px;"><div class="progress-bar bg-success" style="width: 32%"></div></div>
+                      <div class="mb-2 d-flex justify-content-between small"><span>Manga / Manhua</span><span class="fw-bold">10%</span></div>
+                      <div class="progress" style="height: 6px;"><div class="progress-bar bg-warning" style="width: 10%"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="menu-validasi" class="konten-admin">
+              <div class="pt-4 pb-2 mb-4 border-bottom">
+                <h1 class="h2 fw-bold text-dark">Persetujuan Redaksi (Moderasi)</h1>
+                <p class="text-muted">Periksa kualitas jurnalisme, struktur data fakta, dan kelayakan draf sebelum diterbitkan publik.</p>
+              </div>
+
+              <div class="card border-0 shadow-sm overflow-hidden">
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead class="table-primary">
+                      <tr class="small text-uppercase">
+                        <th class="py-3 ps-4">Penulis</th>
+                        <th class="py-3">Draf Liputan Halaman Berita</th>
+                        <th class="py-3">Sub-Kanal</th>
+                        <th class="py-3 text-center">Tindakan Keputusan</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="ps-4">
+                          <strong class="d-block text-dark">Ahmad Rifaldo</strong>
+                          <small class="text-muted">Diajukan: Hari Ini</small>
+                        </td>
+                        <td>
+                          <div class="fw-semibold text-dark">Eksplorasi Mendalam Sistem Kekuatan (Power System) Grandmaster dalam Reverend Insanity</div>
+                          <small class="text-muted text-truncate d-block" style="max-width: 450px;">Artikel ini mengupas mekanik pemakaian struktur gu esensial...</small>
+                        </td>
+                        <td><span class="badge bg-dark">Manhua</span></td>
+                        <td class="text-center">
+                          <button class="btn btn-sm btn-success me-1" onclick="aksiModerasi('Disetujui')"><i class="bi bi-check-lg"></i> Setuju</button>
+                          <button class="btn btn-sm btn-outline-danger" onclick="aksiModerasi('Ditolak')"><i class="bi bi-x-lg"></i> Tolak</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="ps-4">
+                          <strong class="d-block text-dark">Adji Prasetyo</strong>
+                          <small class="text-muted">Diajukan: Kemarin</small>
+                        </td>
+                        <td>
+                          <div class="fw-semibold text-dark">Krisis Identitas Karakter Utama Manhwa Populer Pupus Putus Sekolah</div>
+                          <small class="text-muted text-truncate d-block" style="max-width: 450px;">Analisis psikologis karakter fiksi dalam menghadapi realita sosial modern...</small>
+                        </td>
+                        <td><span class="badge bg-dark">Manhwa</span></td>
+                        <td class="text-center">
+                          <button class="btn btn-sm btn-success me-1" onclick="aksiModerasi('Disetujui')"><i class="bi bi-check-lg"></i> Setuju</button>
+                          <button class="btn btn-sm btn-outline-danger" onclick="aksiModerasi('Ditolak')"><i class="bi bi-x-lg"></i> Tolak</button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div id="menu-pengguna" class="konten-admin">
+              <div class="pt-4 pb-2 mb-4 border-bottom">
+                <h1 class="h2 fw-bold text-dark">Daftar Jurnalis Redaksi</h1>
+                <p class="text-muted">Kelola hak akses kontributor, tinjau performa produktivitas, atau tambahkan akun penulis baru.</p>
+              </div>
+
+              <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                  <div class="card border-0 shadow-sm text-center p-4">
+                    <i class="bi bi-person-badge text-primary display-4 mb-2"></i>
+                    <h5 class="fw-bold text-dark mb-1">Ahmad Rifaldo</h5>
+                    <p class="small text-muted mb-3">Spesialisasi: Manhwa & Manhua</p>
+                    <div class="p-2 bg-light rounded d-flex justify-content-around small mb-0">
+                      <div><span class="d-block text-dark fw-bold">12</span><small class="text-muted">Artikel</small></div>
+                      <div class="border-start"></div>
+                      <div><span class="d-block text-dark fw-bold">4.2K</span><small class="text-muted">Views</small></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card border-0 shadow-sm text-center p-4">
+                    <i class="bi bi-person-badge text-success display-4 mb-2"></i>
+                    <h5 class="fw-bold text-dark mb-1">Adji Prasetyo</h5>
+                    <p class="small text-muted mb-3">Spesialisasi: Industri Webtoon</p>
+                    <div class="p-2 bg-light rounded d-flex justify-content-around small mb-0">
+                      <div><span class="d-block text-dark fw-bold">18</span><small class="text-muted">Artikel</small></div>
+                      <div class="border-start"></div>
+                      <div><span class="d-block text-dark fw-bold">9.1K</span><small class="text-muted">Views</small></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card border-0 shadow-sm text-center p-4">
+                    <i class="bi bi-person-badge text-info display-4 mb-2"></i>
+                    <h5 class="fw-bold text-dark mb-1">Arjuna Islami</h5>
+                    <p class="small text-muted mb-3">Spesialisasi: Studio Anime</p>
+                    <div class="p-2 bg-light rounded d-flex justify-content-around small mb-0">
+                      <div><span class="d-block text-dark fw-bold">9</span><small class="text-muted">Artikel</small></div>
+                      <div class="border-start"></div>
+                      <div><span class="d-block text-dark fw-bold">3.8K</span><small class="text-muted">Views</small></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="menu-pengaturan" class="konten-admin">
+              <div class="pt-4 pb-2 mb-4 border-bottom">
+                <h1 class="h2 fw-bold text-dark">Konfigurasi Sistem WibuVerse</h1>
+                <p class="text-muted">Atur batasan target, maintenance platform, atau maintenance API pihak ketiga.</p>
+              </div>
+              <div class="card border-0 shadow-sm p-4" style="max-width: 600px;">
+                <form onsubmit="event.preventDefault(); alert('Konfigurasi sistem berhasil diperbarui secara lokal!');">
+                  <div class="mb-3">
+                    <label class="form-label fw-bold text-secondary">Nama Platform Portal</label>
+                    <input type="text" class="form-control" value="WibuVerse Portal Indonesia">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-bold text-secondary">Batas Target Views Utama Bulanan</label>
+                    <input type="number" class="form-control" value="50000">
+                  </div>
+                  <div class="mb-4">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="switchMaintenance">
+                      <label class="form-check-input-label fw-bold text-dark" for="switchMaintenance">Aktifkan Mode Maintenance Redaksi</label>
+                    </div>
+                    <div class="form-text">Jika diaktifkan, penulis tidak bisa mengirimkan draf berita sementara waktu.</div>
+                  </div>
+                  <button type="submit" class="btn btn-primary px-4 fw-bold">Simpan Konfigurasi</button>
+                </form>
+              </div>
+            </div>
+
+          </div> <footer class="bg-dark text-white p-5 mx-n4 mb-0 mt-auto border-top border-secondary border-opacity-25">
+            <div class="container-fluid">
+              <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                  <h5 class="fw-bold text-primary mb-3">WIBU<span class="text-white">VERSE</span> <span class="badge bg-primary text-xs">Akses Admin</span></h5>
+                  <p class="small text-muted" style="max-width: 450px; line-height: 1.6;">
+                    Konsol kontrol utama internal untuk memantau integritas konten, validasi jurnalisme pop kultur, dan analisis performa metrik database server.
+                  </p>
+                </div>
+                <div class="col-6 col-md-3">
+                  <h6 class="fw-bold text-secondary text-uppercase small mb-3">Sistem Konsol</h6>
+                  <ul class="list-unstyled d-flex flex-column gap-2 small">
+                    <li><a href="#" class="text-decoration-none text-muted">Log Server Inti</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">Database Cadangan</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">API Integrasi Webtoon</a></li>
+                  </ul>
+                </div>
+                <div class="col-6 col-md-3">
+                  <h6 class="fw-bold text-secondary text-uppercase small mb-3">Pusat Keamanan</h6>
+                  <ul class="list-unstyled d-flex flex-column gap-2 small text-muted">
+                    <li><i class="bi bi-shield-check text-success me-2"></i> SSL Enkripsi: Aktif</li>
+                    <li><i class="bi bi-geo-alt text-primary me-2"></i> Node: Jabodetabek, ID</li>
+                  </ul>
+                </div>
+              </div>
+              <hr class="text-secondary opacity-25 my-4">
+              <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small text-muted">
+                <div>
+                  &copy; 2026 <span class="text-primary fw-semibold">WibuVerse Control Panel</span>. Seluruh Hak Cipta Dilindungi.
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                  <span class="badge bg-success bg-opacity-10 text-success d-flex align-items-center gap-1 py-1.5 px-2.5">
+                    <span class="spinner-grow spinner-grow-sm text-success" role="status" style="width: 0.4rem; height: 0.4rem;"></span>
+                    Status Server: Optimal
+                  </span>
+                </div>
+              </div>
+            </div>
+          </footer>
+
+        </main>
+      </div>
+    </div>
+
+    <script>
+      function pindahMenuAdmin(idMenu, elemenLink) {
+        // Sembunyikan semua section menu admin
+        document.querySelectorAll('.konten-admin').forEach(menu => {
+          menu.classList.remove('aktif');
+        });
+        
+        // Hapus kelas 'active' dari semua tombol navigasi sidebar
+        document.querySelectorAll('.nav-link-admin').forEach(link => {
+          link.classList.remove('active');
+        });
+
+        // Tampilkan menu yang dipilih dan aktifkan tombolnya
+        document.getElementById(idMenu).classList.add('aktif');
+        elemenLink.classList.add('active');
+      }
+
+      function aksiModerasi(status) {
+        alert('Draf tulisan berhasil diproses dengan keputusan: ' + status);
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

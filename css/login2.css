@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f8f9fa;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.gallery-container {
+  background-color: #ffffff;
+  border-radius: 0px; /* Sudut tajam memberikan kesan formal & premium */
+  width: 100%;
+  max-width: 1000px;
+  min-height: 580px;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.08);
+}
+
+/* SISI KIRI: FORM EDITORIAL */
+.form-side-gallery {
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.editorial-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 2.2rem;
+  color: #111111;
+  margin-bottom: 50px;
+}
+
+.form-side-gallery h2 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #222222;
+  margin-bottom: 35px;
+  letter-spacing: -0.5px;
+}
+
+.input-clean-group {
+  margin-bottom: 30px;
+}
+
+.input-clean-group input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #cccccc;
+  padding: 10px 0;
+  font-size: 0.9rem;
+  color: #111111;
+  background: transparent;
+  outline: none;
+  transition: border-color 0.4s;
+}
+
+.input-clean-group input:focus {
+  border-bottom-color: #111111;
+}
+
+.btn-editorial {
+  width: 100%;
+  padding: 14px;
+  background-color: #111111;
+  color: #ffffff;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-editorial:hover {
+  opacity: 0.85;
+}
+
+/* SISI KANAN: FOTO LOKAL FULL SCREEN CARD */
+.gallery-image-space {
+  width: 100%;
+  height: 100%;       /* Mengunci tinggi 100% mengikuti tinggi induknya (580px) */
+  min-height: 580px;  /* Menjaga tinggi minimum tetap sama dengan form kiri */
+  background-color: #111111;
+  position: relative;
+  overflow: hidden;   /* Memotong gambar yang meluap ke bawah atau ke atas */
+}
+
+.gallery-image-space img {
+  position: absolute; /* Mengisolasi gambar agar tidak merusak layout grid */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;       /* Dipaksa pas dengan tinggi wadah 580px */
+  object-fit: cover;  /* Memotong gambar secara proporsional (tidak gepeng) */
+  object-position: center top; /* Memfokuskan potongan gambar pada area atas/tengah */
+}
+
+.image-credit {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: #ffffff;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  background: rgba(0,0,0,0.3);
+  padding: 4px 10px;
+}
